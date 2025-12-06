@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<th:block th:replace="~{/layout/basic :: setContent(~{this::content} )}">
+
+    <th:block th:fragment="content">
+
+        <h1 class="mt-4">회원 상세보기</h1>
+
+        <div class="form-group">
+            <label>이메일 (ID)</label>
+            <input type="text" class="form-control" th:value="${dto.email}" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>비밀번호</label>
+            <input type="password" class="form-control" th:value="${dto.pwd}" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>이름</label>
+            <input type="text" class="form-control" th:value="${dto.name}" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>등록일</label>
+            <input type="text" class="form-control" th:value="${#temporals.format(dto.regDate, 'yyyy/MM/dd HH:mm:ss')}" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>수정일</label>
+            <input type="text" class="form-control" th:value="${#temporals.format(dto.modDate, 'yyyy/MM/dd HH:mm:ss')}" readonly>
+        </div>
+
+        <a th:href="@{/member/modify(email=${dto.email})}">
+            <button type="button" class="btn btn-primary">수정</button>
+        </a>
+
+        <a href="/member/list">
+            <button type="button" class="btn btn-info">목록</button>
+        </a>
+
+        <button type="button" class="btn btn-danger removeBtn">삭제</button>
+
+        <form id="removeForm" th:action="@{/member/remove}" method="post" style="display:none;">
+            <input type="hidden" name="email" th:value="${dto.email}">
+        </form>
+
+        <script>
+            document.querySelector('.removeBtn').addEventListener('click', function() {
+                if(confirm('정말로 삭제하시겠습니까?')) {
+                    document.getElementById('removeForm').submit();
+                }
+            });
+        </script>
+
+    </th:block>
+
+</th:block>
